@@ -9,3 +9,9 @@ The key principles of cloud native:
 * Containerization
 * Continuous Integration
 * DevOps
+
+## Cloud native vs Cloud Service Providers (CSPs)
+Cloud native is not tied to any specific Cloud Service Provider (CSP) such as AWS, Azure, or Google Cloud. Instead, it focuses on designing applications that can run seamlessly across different cloud
+
+While Cloud Native is a workload, application or system that is designed to run on cloud services, and "takes advantage of cloud offerings".
+
