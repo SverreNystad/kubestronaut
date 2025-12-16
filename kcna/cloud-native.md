@@ -26,3 +26,7 @@ While Cloud Native is a workload, application or system that is designed to run 
 8. Streaming and Messaging
 9. Container registry and runtime
 10. Software distribution
+
+
+## VM vs Container
+Virtual Machines (VMs) 
