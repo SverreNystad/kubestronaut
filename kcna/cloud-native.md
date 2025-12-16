@@ -15,3 +15,14 @@ Cloud native is not tied to any specific Cloud Service Provider (CSP) such as AW
 
 While Cloud Native is a workload, application or system that is designed to run on cloud services, and "takes advantage of cloud offerings".
 
+## Cloud Native Trail Map
+1. Containerization
+2. CI/CD
+3. Orchestration and Application Definition
+4. Observability and Analysis
+5. Service Proxy, Discovery and Mesh
+6. Networking Policy and Security
+7. Distributed databases and storage
+8. Streaming and Messaging
+9. Container registry and runtime
+10. Software distribution
