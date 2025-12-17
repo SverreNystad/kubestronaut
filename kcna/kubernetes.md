@@ -28,7 +28,78 @@ Master Server has the following components:
 Worker Node has the following components: 
 
 
+## Components of Kubernetes
 
-## Namespaces
+### Cluster
+A logical grouping of all components within a cluster
+
+
+### Namespaces
+A named logical grouping of k89s components within a cluster
+used to isolate different workloads on the same cluster
+
+### Node
+A virtual machine or underlying server. There are two types of nodes: Control plane and worker nodes
+Worker nodes is where your application or workloads run., Control plane nodes manages the worker nodes.
 
 The main reason to use namespaces is to allow multiple teams or projects to share a single Kubernetes cluster without interfering with each other. Namespaces provide a way to divide cluster resources between multiple users (via resource quota).
+
+### Pod
+The smallest unit in k8s. It is an abstraction over a container
+Generally defines an application workload
+
+### Service
+A static IP address and DNS name for a set of pods (persists an address even if a pod dies) and a load balancer
+
+
+### Ingress
+Translate HTTP/S rules to point to services
+
+It is often used for exposing HTTP and HTTPS routes from outside the cluster to services within the cluster. For example using an CSP load balancer to route traffic to different services based on the URL path or host.
+
+## API Server
+The api server allows users to interact with k8s componets using the KubeCTL or byu sending HTTP reuqests. It is the front end for the k8s control plane. All changes go through the API server.
+
+
+### Kubelet
+Kublet is an agent installed on all nodes. Kublelet allows users to interact with node via the API server and KubeCTL.
+
+
+### KubeCTL (KubeControl)
+A command line interface (CLI) that allows users to interact with the cluster and components via the API server.
+
+### Cloud Controller Manager
+Allows you to link a Cloud Service Provider (CSP) e.g. AWS, Azure, GCP to levate cloud services.
+
+### Controller manager
+A control loop that watches the stat of the cluster and will change the current state back to desired state.
+
+### Scheduler
+Determines where to place pods on nodes. Places them in a scheduling queue
+
+### Kube Proxy
+An application on worker nodes that provides routing and filtering rules for ingress (incomming) traffic to pods
+
+### Network policy
+Acts as a virual firewall as the anmespace-level or pod-level.
+
+
+### ConfigMap
+Allows you to decouple environment-specific configuration from your container images, so that your applications are easily portable. used to store non-confidential data in key-value pairs.
+
+### Secrets
+Small amount of sensitive data such as password, a token, or a key
+
+### Volumes
+Mounting storage eg. locally on the node or remote to cloud storage.
+
+### StatefulSet
+Provides gurantes about the ordering and uniquennes of these pods:
+* Think of databases where you have to determine read and write order or limit the amount of containers
+* StatefulSets are hard, when you can host your db externall from k8s cluster
+
+### ReplicaSets
+Maintain a stable set of replica pods running at a given time. Can provide a grantee of availability
+
+### Deployments
+A deployment is a blueprint for creating pods and replica sets. It provides declarative updates to applications.
