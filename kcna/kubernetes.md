@@ -26,3 +26,9 @@ Master Server has the following components:
 * etcd: A distributed key-value store that stores all the cluster data.
 
 Worker Node has the following components: 
+
+
+
+## Namespaces
+
+The main reason to use namespaces is to allow multiple teams or projects to share a single Kubernetes cluster without interfering with each other. Namespaces provide a way to divide cluster resources between multiple users (via resource quota).
