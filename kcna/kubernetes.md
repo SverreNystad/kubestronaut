@@ -19,14 +19,18 @@ Kubernetes key components:
 
 Pods are the smallest, most basic deployable objects in kubernetes. Pods consists of one or more containers.
 
-Master Server has the following components:
+The master server is now known as the Control Plane Node.
+**Master Server has the following components:**
 * API Server: The front end for kubernetes control plane. All changes go through the API server.
 * Scheduler: Assigns pods to worker servers. Accounts for factors like CPU, System architecture and policies.
 * Controller Manager: Responsible for maintaining the desired state of the cluster. It monitors the state of the cluster and makes changes as needed to ensure that the desired state is maintained.
 * etcd: A distributed key-value store that stores all the cluster data.
 
-Worker Node has the following components: 
-
+**Worker Node has the following components:**
+* Kubelet: an agent that allows user to interact with the node via KubeCTL.
+* Kube Proxy: An application that provides routing and filtering rules for ingress traffic to pods.
+* Container Runtime: Software that is responsible for running containers.
+* iptebles: 
 
 ## Components of Kubernetes
 
