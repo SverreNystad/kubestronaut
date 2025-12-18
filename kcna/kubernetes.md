@@ -52,6 +52,18 @@ The main reason to use namespaces is to allow multiple teams or projects to shar
 The smallest unit in k8s. It is an abstraction over a container
 Generally defines an application workload
 
+Each pod gets it own private IP address and can contain one or more containers that share the same network namespace (IP address and port space) and storage volumes.
+
+Each pod can have a shared storage volume, which allows data to persist across container restarts. All containers will share the same volume.
+
+If all containers in a pod die, the pod is terminated and removed from the cluster.
+
+IP addresses are ephemeral, (temporary) when a pod dies, its IP address is released and a new pod will get a new IP address.
+
+```bash
+kubectl get pod -o wide
+```
+
 ### Service
 A static IP address and DNS name for a set of pods (persists an address even if a pod dies) and a load balancer
 
