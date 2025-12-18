@@ -76,6 +76,7 @@ It is often used for exposing HTTP and HTTPS routes from outside the cluster to 
 ## API Server
 The api server allows users to interact with k8s componets using the KubeCTL or byu sending HTTP reuqests. It is the front end for the k8s control plane. All changes go through the API server.
 
+When watching the default namespace for pods one can see it named as kube-apiserver
 
 ### Kubelet
 Kublet is an agent installed on all nodes. Kublelet allows users to interact with node via the API server and KubeCTL.
