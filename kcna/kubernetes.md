@@ -119,4 +119,9 @@ Provides gurantes about the ordering and uniquennes of these pods:
 Maintain a stable set of replica pods running at a given time. Can provide a grantee of availability
 
 ### Deployments
-A deployment is a blueprint for creating pods and replica sets. It provides declarative updates to applications.
+A deployment is a blueprint for creating pods and replica sets. It provides declarative updates to applications. It will change the actual state to the desired state at a controlled rate.
+
+
+It is recommended to use deployments instead of directly managing replica sets and pods. Deployments provide a higher level of abstraction and make it easier to manage the lifecycle of your applications.
+
+Kubernetes deployment does not support GitOps natively, but it can be integrated with GitOps tools like ArgoCD, Flux or Jenkins X to enable GitOps workflows for managing Kubernetes deployments.
