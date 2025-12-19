@@ -92,6 +92,13 @@ Kublet is an agent installed on all nodes. Kublelet allows users to interact wit
 ![Kubelet](assets/kubelet.png)
 ![Kubelet messaging](assets/kubelet-dept.png)
 
+It uses the PodSpec (spec:) to ensure that the containers described in the Pod are running and healthy. If a container fails, kubelet will restart it.
+* It watches for pod changes
+* Configures the container runtime to
+  * Pull container images
+  * Create namespaces
+  * Run containers
+
 ### KubeCTL (KubeControl)
 A command line interface (CLI) that allows users to interact with the cluster and components via the API server.
 
