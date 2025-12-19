@@ -42,6 +42,13 @@ A logical grouping of all components within a cluster
 A named logical grouping of k89s components within a cluster
 used to isolate different workloads on the same cluster
 
+```bash
+kubectl get namespace
+kubectl create namespace <name>
+```
+
+Some object "Components" are namespace-scoped and some are cluster-scoped. While some
+
 ### Node
 A virtual machine or underlying server. There are two types of nodes: Control plane and worker nodes
 Worker nodes is where your application or workloads run., Control plane nodes manages the worker nodes.
@@ -81,6 +88,9 @@ When watching the default namespace for pods one can see it named as kube-apiser
 ### Kubelet
 Kublet is an agent installed on all nodes. Kublelet allows users to interact with node via the API server and KubeCTL.
 
+> **_NOTE:_** **What is an agent?** An agent is a program installed on a server to observe what occurs for specific programs, and to communicte information externally or trigger actions to be performed_
+![Kubelet](assets/kubelet.png)
+![Kubelet messaging](assets/kubelet-dept.png)
 
 ### KubeCTL (KubeControl)
 A command line interface (CLI) that allows users to interact with the cluster and components via the API server.
@@ -115,8 +125,12 @@ Provides gurantes about the ordering and uniquennes of these pods:
 * Think of databases where you have to determine read and write order or limit the amount of containers
 * StatefulSets are hard, when you can host your db externall from k8s cluster
 
+It is recommended to rather used a managed database service from your cloud provider or a database running outside the cluster.
+
 ### ReplicaSets
 Maintain a stable set of replica pods running at a given time. Can provide a grantee of availability
+
+ReplicaSets are stateless.
 
 ### Deployments
 A deployment is a blueprint for creating pods and replica sets. It provides declarative updates to applications. It will change the actual state to the desired state at a controlled rate.
@@ -125,3 +139,5 @@ A deployment is a blueprint for creating pods and replica sets. It provides decl
 It is recommended to use deployments instead of directly managing replica sets and pods. Deployments provide a higher level of abstraction and make it easier to manage the lifecycle of your applications.
 
 Kubernetes deployment does not support GitOps natively, but it can be integrated with GitOps tools like ArgoCD, Flux or Jenkins X to enable GitOps workflows for managing Kubernetes deployments.
+
+Specify by using a manifest file in YAML format.Using `kind: Deployment`
