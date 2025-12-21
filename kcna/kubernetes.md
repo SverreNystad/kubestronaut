@@ -102,6 +102,25 @@ It uses the PodSpec (spec:) to ensure that the containers described in the Pod a
 ### KubeCTL (KubeControl)
 A command line interface (CLI) that allows users to interact with the cluster and components via the API server.
 
+They all follow the following syntax:
+```bash
+kubectl <command> <resource> <name> <flags>
+```
+
+
+Available commands:
+* annontation - key value data that can be applied to resources
+* apply - Executes manifest files to create, update, or delete resources
+* create - Create a resource from a file or from stdin
+
+
+#### Types
+* pods - po
+* deployments - deploy
+* services - svc
+* namespaces - ns
+* nodes - no
+* persistentVolumes - pv
 ### Cloud Controller Manager
 Allows you to link a Cloud Service Provider (CSP) e.g. AWS, Azure, GCP to levate cloud services.
 
